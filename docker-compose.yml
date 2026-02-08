@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  bitcoind:
+    image: ruimarinho/bitcoin-core:24
+    restart: unless-stopped
+    command:
+      - -regtest
+      - -server
+      - -rpcuser=hashpledge
+      - -rpcpassword=hashpledge_pass
+      - -rpcallowip=0.0.0.0/0
+      - -rpcbind=0.0.0.0
+      - -rpcport=18443
+      - -fallbackfee=0.00001
+      - -txindex=1
+      - -printtoconsole
+    ports:
+      - "18443:18443"
+    volumes:
+      - bitcoin_data:/home/bitcoin/.bitcoin
+    healthcheck:
+      test: ["CMD", "bitcoin-cli", "-regtest", "-rpcuser=hashpledge", "-rpcpassword=hashpledge_pass", "getblockchaininfo"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - BITCOIN_RPC_HOST=bitcoind
+      - BITCOIN_RPC_PORT=18443
+      - BITCOIN_RPC_USER=hashpledge
+      - BITCOIN_RPC_PASSWORD=hashpledge_pass
+      - DATABASE_URL=sqlite:///data/hashpledge.db
+      - MINER_KEY_PATH=/data/miner_keys
+      - LOG_LEVEL=INFO
+    volumes:
+      - backend_data:/data
+    depends_on:
+      bitcoind:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  bitcoin_data:
+  backend_data:

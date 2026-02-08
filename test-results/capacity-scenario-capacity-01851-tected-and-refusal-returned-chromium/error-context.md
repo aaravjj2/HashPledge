@@ -1,0 +1,85 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "#HashPledge" [level=1] [ref=e5]
+    - paragraph [ref=e6]: PoW-Aligned Bitcoin Preconfirmation Receipts
+  - generic [ref=e8]:
+    - strong [ref=e10]: E2E Mode
+    - generic [ref=e11]:
+      - text: "API:"
+      - strong [ref=e12]: http://127.0.0.1:8000
+    - generic [ref=e13]:
+      - text: "Health:"
+      - strong [ref=e14]: ok
+    - generic [ref=e15]:
+      - text: "RPC:"
+      - strong [ref=e16]: connected
+  - generic [ref=e17]:
+    - generic [ref=e18]: "One-Click Demo:"
+    - button "▶ Success Scenario" [ref=e19] [cursor=pointer]
+    - button "▶ Failure Scenario" [ref=e20] [cursor=pointer]
+    - button "▶ Equivocation Scenario" [ref=e21] [cursor=pointer]
+    - button "▶ Reorg Scenario" [ref=e22] [cursor=pointer]
+    - button "▶ Capacity Scenario" [ref=e23] [cursor=pointer]
+  - generic [ref=e24]:
+    - generic [ref=e25]:
+      - heading "⛓ Chain" [level=2] [ref=e26]
+      - generic [ref=e27]:
+        - generic [ref=e28]: Height
+        - generic [ref=e29]: "290"
+      - generic [ref=e30]:
+        - generic [ref=e31]: Best Block
+        - generic [ref=e32]: 55da66a906849bee7032374903ef8fd2384bcaf9bf06a8a2a27740b6e0e58102
+      - generic [ref=e33]:
+        - generic [ref=e34]: Mempool
+        - generic [ref=e35]: 0 txs
+      - generic [ref=e36]:
+        - generic [ref=e37]: Balance
+        - generic [ref=e38]: 3425.0000 BTC (342,499,997,885 sats)
+      - generic [ref=e39]:
+        - spinbutton [ref=e40]: "1"
+        - button "Mine Blocks" [ref=e41] [cursor=pointer]
+        - button "Refresh" [ref=e42] [cursor=pointer]
+    - generic [ref=e43]:
+      - heading "📝 Intents" [level=2] [ref=e44]
+      - generic [ref=e45]:
+        - text: Recipient Address
+        - textbox "bcrt1q... (regtest bech32)" [ref=e46]
+      - generic [ref=e47]:
+        - text: Amount (sats)
+        - spinbutton [ref=e48]: "50000"
+      - generic [ref=e49]:
+        - button "Create Intent" [ref=e50] [cursor=pointer]
+        - button "Load All" [ref=e51] [cursor=pointer]
+      - generic [ref=e53]: No intents created
+    - generic [ref=e54]:
+      - heading "🔏 Preconfirm" [level=2] [ref=e55]
+      - generic [ref=e56]:
+        - text: Intent ID
+        - textbox "paste intent ID" [ref=e57]
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - text: Valid For (blocks)
+          - spinbutton [ref=e60]: "2"
+        - generic [ref=e61] [cursor=pointer]:
+          - checkbox "Simulate noncompliance" [ref=e62]
+          - text: Simulate noncompliance
+      - generic [ref=e63]:
+        - button "Issue Receipt" [ref=e64] [cursor=pointer]
+        - button "Load All" [ref=e65] [cursor=pointer]
+      - generic [ref=e67]: No receipts issued
+      - generic [ref=e68]: No verification performed yet. Select a receipt and click Verify.
+      - generic [ref=e70]: Select a receipt from the list above to view details
+    - generic [ref=e71]:
+      - generic [ref=e72]:
+        - heading "Miner Capacity" [level=2] [ref=e73]
+        - button "Refresh" [ref=e74] [cursor=pointer]
+      - generic [ref=e75]: No miners available
+  - generic [ref=e76]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Activity Log
+      - button "Clear" [ref=e79] [cursor=pointer]
+    - generic [ref=e81]: "[4:32:05 PM] Mined 1 blocks → height 290"
+```
